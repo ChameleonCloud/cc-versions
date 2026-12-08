@@ -75,8 +75,6 @@
 # chameleon-release
 # Chameleon-only, versioned per openstack release.
 # Pinned to a release branch (chameleoncloud/2026.1, stable/2026.1).
-# chi-in-a-box and kolla-containers remain on chameleoncloud/2026.1
-# until their 2026.1 branches exist.
 ###############################################################
 
 [submodule "chi-in-a-box"]
