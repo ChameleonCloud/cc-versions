@@ -249,3 +249,6 @@
 	branch = chameleoncloud/v4.6.0
 	upstream = https://github.com/ktbyers/netmiko
 	upstream-ref = v4.6.0
+[submodule "chameleon-rolling/ipa-builder"]
+	path = chameleon-rolling/ipa-builder
+	url = https://github.com/ChameleonCloud/ipa-builder
