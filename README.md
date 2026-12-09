@@ -10,9 +10,10 @@ CI attempts to keep the pins up to date with out branches. To do it manually, ru
 
 ```
 scripts/bump-pins.sh            # or: scripts/bump-pins.sh forks-release/blazar ...
-git diff --submodule=log        # one line per new commit in each submodule
 git add -u && git commit
 ```
+
+The script prints one line per new commit in each submodule, including commits that came in through a merge (for example an upstream sync). `git diff --submodule=log` only follows first parents, so it shows such a merge as a single line.
 
 ## Checking drift against upstream
 
