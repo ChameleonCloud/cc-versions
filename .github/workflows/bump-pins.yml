@@ -1,6 +1,10 @@
 # Move submodule pins to the tip of each submodule's branch and open
 # (or update) one PR with the changes. Replaces dependabot's
 # gitsubmodule updates, which failed the whole job on a private repo.
+#
+# GitHub only runs schedules from the default branch, so this copy covers
+# every maintained release branch. Update the matrix when one is added or
+# retired.
 name: Bump submodule pins
 
 on:
@@ -11,11 +15,19 @@ on:
 jobs:
   bump-pins:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        branch:
+          - chameleoncloud/2026.1
+          - chameleoncloud/2025.1
     permissions:
       contents: write
       pull-requests: write
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ matrix.branch }}
 
       - name: Bump pins
         run: scripts/bump-pins.sh | tee "$RUNNER_TEMP/changes.txt"
@@ -23,7 +35,7 @@ jobs:
       - name: Open or update the PR
         env:
           GH_TOKEN: ${{ github.token }}
-          BASE: ${{ github.ref_name }}
+          BASE: ${{ matrix.branch }}
         run: |
           if git diff --quiet; then
             echo "No pins moved."

@@ -1,5 +1,9 @@
 # List upstream commits that our forks' branches don't contain, in the
 # run summary. Read-only.
+#
+# GitHub only runs schedules from the default branch, so this copy covers
+# every maintained release branch. Update the matrix when one is added or
+# retired.
 name: Upstream drift
 
 on:
@@ -10,10 +14,18 @@ on:
 jobs:
   upstream-drift:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        branch:
+          - chameleoncloud/2026.1
+          - chameleoncloud/2025.1
     permissions:
       contents: read
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ matrix.branch }}
 
       - name: List upstream commits missing from our forks
         run: |
